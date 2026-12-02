@@ -1,111 +1,79 @@
 import { writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 
-import type { Palette } from '@/palettes'
-import {
-  dawn,
-  dawnDarker,
-  dusk,
-  duskDarker,
-  eclipse,
-  eclipseDarker,
-  forest,
-  forestDarker,
-  midnight,
-  midnightDarker,
-} from '@/palettes'
+import { type IPalette, PALETTES } from '@/palettes'
 import { createTheme } from '@/theme'
-import { colord } from 'colord'
+import { contrastRatio, toOklch } from '@/utils'
 
-const palettes = [
-  dusk,
-  duskDarker,
-  dawn,
-  dawnDarker,
-  midnight,
-  midnightDarker,
-  eclipse,
-  eclipseDarker,
-  forest,
-  forestDarker,
-]
+/** Minimum WCAG contrast against the editor background, per text role. */
+const MIN_CONTRAST = {
+  foreground: 4.5,
+  foregroundDim: 4.5,
+  operator: 4.5,
+  keyword: 4.5,
+  function: 4.5,
+  string: 4.5,
+  type: 4.5,
+  number: 4.5,
+  constant: 4.5,
+  error: 4.5,
+  warning: 4.5,
+  added: 4.5,
+  modified: 4.5,
+  comment: 3,
+} as const satisfies Partial<Record<keyof IPalette, number>>
 
-const MIN_KEYWORD_TYPE_DISTANCE = 60
-const MIN_TYPE_BACKGROUND_CONTRAST = 4.5
-const MAX_TYPE_SATURATION = 0.6
+/** Syntax roles stay muted: OKLCH chroma at or under this limit. */
+const MAX_SYNTAX_CHROMA = 0.14
+const SYNTAX_ROLES = ['keyword', 'function', 'string', 'type', 'number'] as const
 
-function rgbDistance(a: string, b: string): number {
-  const ca = colord(a).toRgb()
-  const cb = colord(b).toRgb()
+/** Syntax hues must sit at least this far apart on the OKLCH hue circle. */
+const MIN_SYNTAX_HUE_DISTANCE = 35
 
-  const dr = ca.r - cb.r
-  const dg = ca.g - cb.g
-  const db = ca.b - cb.b
+/** Buttons put background-colored text on the accent. */
+const MIN_BUTTON_CONTRAST = 4.5
 
-  return Math.sqrt(dr * dr + dg * dg + db * db)
+const hueDistance = (a: number, b: number) => {
+  const delta = Math.abs(a - b) % 360
+  return Math.min(delta, 360 - delta)
 }
 
-function contrastRatio(foreground: string, background: string): number {
-  const fg = colord(foreground).toRgb()
-  const bg = colord(background).toRgb()
+const validatePalette = (palette: IPalette) => {
+  const problems: string[] = []
 
-  const srgbToLinear = (c: number): number => {
-    const v = c / 255
-    return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4)
+  for (const [role, minimum] of Object.entries(MIN_CONTRAST)) {
+    const ratio = contrastRatio(palette[role as keyof typeof MIN_CONTRAST], palette.background)
+    if (ratio < minimum) {
+      problems.push(`${role} contrast ${ratio.toFixed(2)} is under ${minimum}`)
+    }
   }
 
-  const relativeLuminance = (c: { r: number; g: number; b: number }): number => {
-    const r = srgbToLinear(c.r)
-    const g = srgbToLinear(c.g)
-    const b = srgbToLinear(c.b)
-    return 0.2126 * r + 0.7152 * g + 0.0722 * b
+  const buttonContrast = contrastRatio(palette.background, palette.primary)
+  if (buttonContrast < MIN_BUTTON_CONTRAST) {
+    problems.push(`button text contrast ${buttonContrast.toFixed(2)} is under ${MIN_BUTTON_CONTRAST}`)
   }
 
-  const l1 = relativeLuminance(fg)
-  const l2 = relativeLuminance(bg)
-
-  const lighter = Math.max(l1, l2)
-  const darker = Math.min(l1, l2)
-
-  return (lighter + 0.05) / (darker + 0.05)
-}
-
-function validatePalette(palette: Palette): void {
-  const distance = rgbDistance(palette.keyword, palette.type)
-  if (distance < MIN_KEYWORD_TYPE_DISTANCE) {
-    throw new Error(
-      [
-        `Palette "${palette.name}" has insufficient keyword/type distinction.`,
-        `keyword=${palette.keyword} type=${palette.type} distance=${distance.toFixed(2)}`,
-        `Minimum required distance is ${MIN_KEYWORD_TYPE_DISTANCE}.`,
-      ].join(' '),
-    )
+  const syntax = SYNTAX_ROLES.map((role) => ({ role, color: toOklch(palette[role]) }))
+  for (const { role, color } of syntax) {
+    if (color[1] > MAX_SYNTAX_CHROMA + 0.005) {
+      problems.push(`${role} chroma ${color[1].toFixed(3)} is over ${MAX_SYNTAX_CHROMA}`)
+    }
   }
+  syntax.forEach((first, index) => {
+    for (const second of syntax.slice(index + 1)) {
+      const distance = hueDistance(first.color[2], second.color[2])
+      if (distance < MIN_SYNTAX_HUE_DISTANCE) {
+        problems.push(`${first.role}/${second.role} hues are ${distance.toFixed(0)}° apart, under ${MIN_SYNTAX_HUE_DISTANCE}°`)
+      }
+    }
+  })
 
-  const typeContrast = contrastRatio(palette.type, palette.background)
-  if (typeContrast < MIN_TYPE_BACKGROUND_CONTRAST) {
-    throw new Error(
-      [
-        `Palette "${palette.name}" has insufficient type/background contrast.`,
-        `type=${palette.type} background=${palette.background} contrast=${typeContrast.toFixed(2)}`,
-        `Minimum required contrast is ${MIN_TYPE_BACKGROUND_CONTRAST}.`,
-      ].join(' '),
-    )
-  }
-
-  const typeSaturation = colord(palette.type).toHsl().s / 100
-  if (typeSaturation > MAX_TYPE_SATURATION) {
-    throw new Error(
-      [
-        `Palette "${palette.name}" has overly saturated type color (harsh/neon risk).`,
-        `type=${palette.type} saturation=${typeSaturation.toFixed(2)}`,
-        `Maximum allowed saturation is ${MAX_TYPE_SATURATION}.`,
-      ].join(' '),
-    )
+  if (problems.length > 0) {
+    throw new Error(`Palette "${palette.name}" breaks the design rules:\n  ${problems.join('\n  ')}`)
   }
 }
 
-for (const palette of palettes) {
+for (const palette of PALETTES) {
   validatePalette(palette)
 
   const theme = createTheme(palette)
