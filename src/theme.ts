@@ -7,7 +7,7 @@ import { lighten, TRANSPARENT, withOpacity } from '@/utils'
 
 type ThemeColors = Record<string, string>
 
-function createEditorColors(palette: IPalette): ThemeColors {
+const createEditorColors = (palette: IPalette) => {
   return {
     // Editor
     'editor.background': palette.background,
@@ -44,7 +44,7 @@ function createEditorColors(palette: IPalette): ThemeColors {
   }
 }
 
-function createActivityBarColors(palette: IPalette): ThemeColors {
+const createActivityBarColors = (palette: IPalette) => {
   return {
     // Activity Bar (minimal icons)
     'activityBar.background': palette.surfaceDark,
@@ -55,7 +55,7 @@ function createActivityBarColors(palette: IPalette): ThemeColors {
   }
 }
 
-function createSidebarColors(palette: IPalette): ThemeColors {
+const createSidebarColors = (palette: IPalette) => {
   return {
     // Sidebar
     'sideBar.background': palette.surfaceDark,
@@ -67,7 +67,7 @@ function createSidebarColors(palette: IPalette): ThemeColors {
   }
 }
 
-function createListColors(palette: IPalette): ThemeColors {
+const createListColors = (palette: IPalette) => {
   return {
     // Lists (selections share the accent)
     'list.activeSelectionBackground': withOpacity(palette.primary, 0.22),
@@ -85,7 +85,7 @@ function createListColors(palette: IPalette): ThemeColors {
   }
 }
 
-function createStatusBarColors(palette: IPalette): ThemeColors {
+const createStatusBarColors = (palette: IPalette) => {
   return {
     // Status Bar (chrome sits one step below the editor)
     'statusBar.background': palette.surfaceDark,
@@ -108,7 +108,7 @@ function createStatusBarColors(palette: IPalette): ThemeColors {
   }
 }
 
-function createTitleBarColors(palette: IPalette): ThemeColors {
+const createTitleBarColors = (palette: IPalette) => {
   return {
     // Title Bar
     'titleBar.activeBackground': palette.surfaceDark,
@@ -119,7 +119,7 @@ function createTitleBarColors(palette: IPalette): ThemeColors {
   }
 }
 
-function createTabColors(palette: IPalette): ThemeColors {
+const createTabColors = (palette: IPalette) => {
   return {
     // Tabs
     'editorGroupHeader.tabsBackground': palette.surfaceDark,
@@ -134,7 +134,7 @@ function createTabColors(palette: IPalette): ThemeColors {
   }
 }
 
-function createPanelColors(palette: IPalette): ThemeColors {
+const createPanelColors = (palette: IPalette) => {
   return {
     // Panel
     'panel.background': palette.background,
@@ -144,7 +144,7 @@ function createPanelColors(palette: IPalette): ThemeColors {
   }
 }
 
-function createTerminalColors(palette: IPalette): ThemeColors {
+const createTerminalColors = (palette: IPalette) => {
   return {
     // Terminal
     'terminal.background': palette.background,
@@ -152,7 +152,7 @@ function createTerminalColors(palette: IPalette): ThemeColors {
   }
 }
 
-function createInputColors(palette: IPalette): ThemeColors {
+const createInputColors = (palette: IPalette) => {
   return {
     // Input
     'input.background': palette.surface,
@@ -163,7 +163,7 @@ function createInputColors(palette: IPalette): ThemeColors {
   }
 }
 
-function createInputValidationColors(palette: IPalette): ThemeColors {
+const createInputValidationColors = (palette: IPalette) => {
   return {
     // Input Validation
     'inputValidation.errorBackground': withOpacity(palette.error, 0.2),
@@ -175,7 +175,7 @@ function createInputValidationColors(palette: IPalette): ThemeColors {
   }
 }
 
-function createDropdownAndMenuColors(palette: IPalette): ThemeColors {
+const createDropdownAndMenuColors = (palette: IPalette) => {
   return {
     // Dropdown & Menus
     'dropdown.background': palette.overlay,
@@ -191,7 +191,7 @@ function createDropdownAndMenuColors(palette: IPalette): ThemeColors {
   }
 }
 
-function createQuickInputColors(palette: IPalette): ThemeColors {
+const createQuickInputColors = (palette: IPalette) => {
   return {
     // Quick Input (Command Palette)
     'quickInput.background': palette.overlay,
@@ -208,7 +208,7 @@ function createQuickInputColors(palette: IPalette): ThemeColors {
   }
 }
 
-function createChatColors(palette: IPalette): ThemeColors {
+const createChatColors = (palette: IPalette) => {
   return {
     // Chat / AI panels
     'chat.requestBackground': palette.overlay,
@@ -216,7 +216,7 @@ function createChatColors(palette: IPalette): ThemeColors {
   }
 }
 
-function createNotificationColors(palette: IPalette): ThemeColors {
+const createNotificationColors = (palette: IPalette) => {
   return {
     // Notifications
     'notifications.background': palette.overlay,
@@ -225,7 +225,7 @@ function createNotificationColors(palette: IPalette): ThemeColors {
   }
 }
 
-function createHoverWidgetColors(palette: IPalette): ThemeColors {
+const createHoverWidgetColors = (palette: IPalette) => {
   return {
     // Hover widgets
     'editorHoverWidget.background': palette.overlay,
@@ -233,7 +233,7 @@ function createHoverWidgetColors(palette: IPalette): ThemeColors {
   }
 }
 
-function createButtonColors(palette: IPalette): ThemeColors {
+const createButtonColors = (palette: IPalette) => {
   return {
     // Button (dark text on a solid accent)
     'button.background': palette.primary,
@@ -253,14 +253,14 @@ function createButtonColors(palette: IPalette): ThemeColors {
   }
 }
 
-function createProgressBarColors(palette: IPalette): ThemeColors {
+const createProgressBarColors = (palette: IPalette) => {
   return {
     // Progress Bar
     'progressBar.background': palette.primary,
   }
 }
 
-function createScrollbarColors(palette: IPalette): ThemeColors {
+const createScrollbarColors = (palette: IPalette) => {
   return {
     // Scrollbar
     'scrollbarSlider.background': withOpacity(palette.foregroundDim, 0.28),
@@ -269,7 +269,7 @@ function createScrollbarColors(palette: IPalette): ThemeColors {
   }
 }
 
-function createBadgeColors(palette: IPalette): ThemeColors {
+const createBadgeColors = (palette: IPalette) => {
   return {
     // Badge
     'badge.background': withOpacity(palette.primary, 0.2),
@@ -277,7 +277,7 @@ function createBadgeColors(palette: IPalette): ThemeColors {
   }
 }
 
-function createMiscColors(palette: IPalette): ThemeColors {
+const createMiscColors = (palette: IPalette) => {
   return {
     // Misc
     'focusBorder': withOpacity(palette.primary, 0.5),
@@ -287,7 +287,7 @@ function createMiscColors(palette: IPalette): ThemeColors {
   }
 }
 
-function createTextColors(palette: IPalette): ThemeColors {
+const createTextColors = (palette: IPalette) => {
   return {
     // Text Links
     'textLink.foreground': palette.primary,
@@ -296,14 +296,14 @@ function createTextColors(palette: IPalette): ThemeColors {
   }
 }
 
-function createIconColors(palette: IPalette): ThemeColors {
+const createIconColors = (palette: IPalette) => {
   return {
     // Icons (minimal, subtle colors that don't distract from code)
     'icon.foreground': palette.foregroundDim,
   }
 }
 
-function createBreadcrumbColors(palette: IPalette): ThemeColors {
+const createBreadcrumbColors = (palette: IPalette) => {
   return {
     // Breadcrumb
     'breadcrumb.background': palette.background,
@@ -313,14 +313,14 @@ function createBreadcrumbColors(palette: IPalette): ThemeColors {
   }
 }
 
-function createTreeColors(palette: IPalette): ThemeColors {
+const createTreeColors = (palette: IPalette) => {
   return {
     // Tree (file explorer)
     'tree.indentGuidesStroke': withOpacity(palette.foregroundDim, 0.2),
   }
 }
 
-function createSettingsColors(palette: IPalette): ThemeColors {
+const createSettingsColors = (palette: IPalette) => {
   return {
     // Settings UI
     'settings.modifiedItemIndicator': palette.primary,
@@ -328,7 +328,7 @@ function createSettingsColors(palette: IPalette): ThemeColors {
   }
 }
 
-function createGitDecorationColors(palette: IPalette): ThemeColors {
+const createGitDecorationColors = (palette: IPalette) => {
   return {
     // Git Decorations
     'gitDecoration.modifiedResourceForeground': palette.modified,
@@ -339,7 +339,7 @@ function createGitDecorationColors(palette: IPalette): ThemeColors {
   }
 }
 
-function createEditorGutterColors(palette: IPalette): ThemeColors {
+const createEditorGutterColors = (palette: IPalette) => {
   return {
     // Editor Gutter
     'editorGutter.background': palette.background,
@@ -349,7 +349,7 @@ function createEditorGutterColors(palette: IPalette): ThemeColors {
   }
 }
 
-function createOverviewRulerColors(palette: IPalette): ThemeColors {
+const createOverviewRulerColors = (palette: IPalette) => {
   return {
     // Overview Ruler (scrollbar indicators)
     'editorOverviewRuler.modifiedForeground': palette.modified,
@@ -362,7 +362,7 @@ function createOverviewRulerColors(palette: IPalette): ThemeColors {
   }
 }
 
-function createDiffEditorColors(palette: IPalette): ThemeColors {
+const createDiffEditorColors = (palette: IPalette) => {
   return {
     // Diff Editor
     'diffEditor.insertedLineBackground': withOpacity(palette.added, 0.18),
@@ -372,7 +372,7 @@ function createDiffEditorColors(palette: IPalette): ThemeColors {
   }
 }
 
-function createMinimapColors(palette: IPalette): ThemeColors {
+const createMinimapColors = (palette: IPalette) => {
   return {
     // Minimap
     'minimap.selectionHighlight': withOpacity(palette.primary, 0.5),
@@ -385,7 +385,7 @@ function createMinimapColors(palette: IPalette): ThemeColors {
   }
 }
 
-function createPeekViewColors(palette: IPalette): ThemeColors {
+const createPeekViewColors = (palette: IPalette) => {
   return {
     // Peek View (unified background)
     'peekView.border': palette.primary,
@@ -403,7 +403,7 @@ function createPeekViewColors(palette: IPalette): ThemeColors {
   }
 }
 
-function createDebugColors(palette: IPalette): ThemeColors {
+const createDebugColors = (palette: IPalette) => {
   return {
     // Debug
     'debugToolBar.background': palette.overlay,
@@ -414,7 +414,7 @@ function createDebugColors(palette: IPalette): ThemeColors {
   }
 }
 
-function createMergeConflictColors(palette: IPalette): ThemeColors {
+const createMergeConflictColors = (palette: IPalette) => {
   return {
     // Merge Conflicts
     'merge.currentHeaderBackground': withOpacity(palette.added, 0.3),
@@ -425,7 +425,7 @@ function createMergeConflictColors(palette: IPalette): ThemeColors {
   }
 }
 
-function createTerminalAnsiColors(palette: IPalette): ThemeColors {
+const createTerminalAnsiColors = (palette: IPalette) => {
   return {
     // Terminal ANSI
     'terminal.ansiBlack': palette.surfaceDark,
@@ -447,7 +447,7 @@ function createTerminalAnsiColors(palette: IPalette): ThemeColors {
   }
 }
 
-type TokenColor = {
+interface TokenColor {
   name: string
   scope: string[]
   settings: {
@@ -456,7 +456,7 @@ type TokenColor = {
   }
 }
 
-type SemanticTokenStyle = {
+interface SemanticTokenStyle {
   foreground?: string
   italic?: boolean
   bold?: boolean
@@ -572,7 +572,7 @@ const MARKDOWN_HEADING_SCOPES = [
   'markup.heading.markdown punctuation.definition.heading.markdown',
 ]
 
-function createCoreTokenColors(palette: IPalette): TokenColor[] {
+const createCoreTokenColors = (palette: IPalette) => {
   return [
     {
       name: 'Comment',
@@ -786,7 +786,7 @@ function createCoreTokenColors(palette: IPalette): TokenColor[] {
 }
 
 
-function createMarkdownTokenColors(palette: IPalette): TokenColor[] {
+const createMarkdownTokenColors = (palette: IPalette) => {
   return [
     // Markdown
     {
@@ -893,7 +893,7 @@ function createMarkdownTokenColors(palette: IPalette): TokenColor[] {
   ]
 }
 
-function createSemanticTokenColors(palette: IPalette): SemanticTokenColors {
+const createSemanticTokenColors = (palette: IPalette) => {
   return {
     // Ensure language-server-driven tokens follow palette hierarchy
     keyword: palette.keyword,
@@ -929,7 +929,7 @@ function createSemanticTokenColors(palette: IPalette): SemanticTokenColors {
   }
 }
 
-export function createTheme(palette: IPalette) {
+export const createTheme = (palette: IPalette) => {
   const colors: ThemeColors = {
     ...createEditorColors(palette),
     ...createActivityBarColors(palette),
