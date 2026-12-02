@@ -1,25 +1,16 @@
-export { dusk, scales as duskScales } from './dusk'
-export { duskDarker } from './dusk-darker'
-export { dawn, scales as dawnScales } from './dawn'
-export { dawnDarker } from './dawn-darker'
-export { midnight, scales as midnightScales } from './midnight'
-export { midnightDarker } from './midnight-darker'
-export { eclipse, scales as eclipseScales } from './eclipse'
-export { eclipseDarker } from './eclipse-darker'
-export { forest, scales as forestScales } from './forest'
-export { forestDarker } from './forest-darker'
+import { DAWN_SPEC } from '@/palettes/dawn'
+import { DUSK_SPEC } from '@/palettes/dusk'
+import { ECLIPSE_SPEC } from '@/palettes/eclipse'
+import { FOREST_SPEC } from '@/palettes/forest'
+import { MIDNIGHT_SPEC } from '@/palettes/midnight'
+import { createPalette, type IPalette, TVariant } from '@/palettes/shared'
 
-// Re-export all scales from scales directory
-export * from './scales'
+export type { IPalette } from '@/palettes/shared'
 
-export type Palette =
-  | typeof import('./dusk').dusk
-  | typeof import('./dusk-darker').duskDarker
-  | typeof import('./dawn').dawn
-  | typeof import('./dawn-darker').dawnDarker
-  | typeof import('./midnight').midnight
-  | typeof import('./midnight-darker').midnightDarker
-  | typeof import('./eclipse').eclipse
-  | typeof import('./eclipse-darker').eclipseDarker
-  | typeof import('./forest').forest
-  | typeof import('./forest-darker').forestDarker
+const THEME_SPECS = [DUSK_SPEC, DAWN_SPEC, MIDNIGHT_SPEC, ECLIPSE_SPEC, FOREST_SPEC]
+
+/** Every shipped palette: each theme in its Standard and Darker variant. */
+export const PALETTES: IPalette[] = THEME_SPECS.flatMap((spec) => [
+  createPalette(spec, TVariant.Standard),
+  createPalette(spec, TVariant.Darker),
+])
