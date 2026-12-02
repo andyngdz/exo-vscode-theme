@@ -30,21 +30,31 @@ Each theme also ships a **Darker** variant with the same colors on a deeper grou
 
 A violet-ink ground with lavender keywords, peach functions, and sage strings, like the last light of a purple twilight.
 
+![Exo Dusk](screenshots/dusk.png)
+
 ### Dawn (Morning)
 
 A warm rosewood ground with coral keywords, honey functions, and teal strings, like the first warm light of the day.
+
+![Exo Dawn](screenshots/dawn.png)
 
 ### Midnight (Night)
 
 A blue-ink ground with periwinkle keywords, cyan functions, and mint strings, with sand-colored types for a touch of moonlight.
 
+![Exo Midnight](screenshots/midnight.png)
+
 ### Eclipse (Solar)
 
 An almost colorless charcoal ground with quiet, low-chroma syntax. Only the keywords and accent carry the corona's orange, and numbers take the rose of its prominences.
 
+![Exo Eclipse](screenshots/eclipse.png)
+
 ### Forest (Woodland)
 
 A moss-black ground with fern keywords, bark functions, and creek-blue strings, grounded like an old forest.
+
+![Exo Forest](screenshots/forest.png)
 
 ## Installation
 
