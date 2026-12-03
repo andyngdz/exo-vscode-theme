@@ -2,7 +2,7 @@
 
 All notable changes to Exo Theme will be documented in this file.
 
-## [Unreleased]
+## [0.4.0] - 2026-12-03
 
 ### Changed
 
@@ -14,6 +14,7 @@ All notable changes to Exo Theme will be documented in this file.
 - List, menu, and command palette selections use the theme accent instead of a fixed blue-grey.
 - Warnings use a shared amber, git modifications a shared blue, and terminal magenta and cyan keep their meaning in every theme.
 - The build now checks contrast, chroma, and syntax hue spacing for every palette.
+- New logo, banner, and screenshots for every theme.
 
 ### Fixed
 
